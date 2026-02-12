@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4 class="mb-4">Meetings Management</h4>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Candidate</th>
+          <th>Job</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      {% for meeting in meetings %}
+        <tr>
+          <td>{{ meeting.application.candidate.display_name }}</td>
+          <td>{{ meeting.application.job.title }}</td>
+          <td>{{ meeting.scheduled_at|date:"d M Y, h:i A" }}</td>
+
+          <td>
+            {% if meeting.status == "scheduled" %}
+              <span class="badge bg-warning text-dark">Scheduled</span>
+            {% elif meeting.status == "completed" %}
+              <span class="badge bg-info text-dark">Completed</span>
+            {% elif meeting.status == "cancelled" %}
+              <span class="badge bg-secondary">Cancelled</span>
+            {% endif %}
+          </td>
+
+          <td class="text-end d-flex justify-content-end gap-2">
+
+            {% if meeting.status == "scheduled" %}
+              <form method="post" action="{% url 'admin_panel:update_meeting_status' meeting.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="complete">
+                <button class="btn btn-success btn-sm">Mark Completed</button>
+              </form>
+
+              <form method="post" action="{% url 'admin_panel:update_meeting_status' meeting.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="cancel">
+                <button class="btn btn-outline-secondary btn-sm">Cancel</button>
+              </form>
+            {% endif %}
+
+            {% if meeting.status == "completed" %}
+              <form method="post" action="{% url 'admin_panel:finalize_application' meeting.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="decision" value="selected">
+                <button class="btn btn-primary btn-sm">Select</button>
+              </form>
+
+              <form method="post" action="{% url 'admin_panel:finalize_application' meeting.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="decision" value="rejected">
+                <button class="btn btn-danger btn-sm">Reject</button>
+              </form>
+            {% endif %}
+
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5" class="text-center text-muted p-4">No meetings scheduled.</td>
+        </tr>
+      {% endfor %}
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

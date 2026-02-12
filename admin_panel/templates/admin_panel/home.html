@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h4 class="mb-0">Admin Dashboard</h4>
+    <div class="text-muted small">Manage jobs, candidates, meetings, courses, and platform activity</div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted small">Total Users</div>
+      <div class="fs-4 fw-bold">{{ stats.total_users }}</div>
+      <div class="text-muted small">Candidates: {{ stats.candidates }} • Consultants: {{ stats.consultants }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted small">Jobs</div>
+      <div class="fs-4 fw-bold">{{ stats.jobs }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted small">Applications</div>
+      <div class="fs-4 fw-bold">{{ stats.applications }}</div>
+      <div class="text-muted small">Shortlisted: {{ stats.shortlisted }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted small">Meetings</div>
+      <div class="fs-4 fw-bold">{{ stats.meetings }}</div>
+      <div class="text-muted small">Scheduled: {{ stats.meetings_scheduled }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <a class="card shadow-sm p-4 text-decoration-none" href="{% url 'meetings:shortlisted_queue' %}">
+      <h5 class="mb-1 text-success">Shortlisted Queue</h5>
+      <div class="text-muted small">Schedule meetings for shortlisted candidates</div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a class="card shadow-sm p-4 text-decoration-none" href="{% url 'meetings:shortlisted_queue' %}">
+      <h5 class="mb-1 text-success">Meetings</h5>
+      <div class="text-muted small">View scheduled meetings and manage outcomes</div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a class="card shadow-sm p-4 text-decoration-none" href="#">
+      <h5 class="mb-1 text-success">Courses</h5>
+      <div class="text-muted small">Create courses, manage enrollments, upload certificates</div>
+    </a>
+  </div>
+</div>
+
+{% endblock %}
